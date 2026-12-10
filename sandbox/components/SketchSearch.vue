@@ -11,18 +11,10 @@
       type="button"
       @click="emit('close')"
     >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-      >
-        <path
-          d="m6 6 12 12M18 6 6 18"
-          fill="none"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-width="2"
-        />
-      </svg>
+      <CloseIcon
+        decorative
+        :size="`var(--kui-icon-size-30, ${KUI_ICON_SIZE_30})`"
+      />
     </button>
   </div>
   <section
@@ -228,12 +220,13 @@ import {
   watch,
 } from 'vue'
 import { createIndex, match } from 'sketch-svg-match'
-import { KUI_COLOR_TEXT_PRIMARY } from '@kong/design-tokens'
+import { KUI_COLOR_TEXT_PRIMARY, KUI_ICON_SIZE_30 } from '@kong/design-tokens'
 import {
   EditIcon,
   UndoIcon,
   RedoIcon,
   TrashIcon,
+  CloseIcon,
 } from '../../src/components/solid'
 
 type Point = [number, number]
@@ -980,11 +973,6 @@ defineExpose({
   flex-shrink: 0;
   justify-content: center;
   padding: $kui-space-30;
-
-  svg {
-    height: $kui-icon-size-30;
-    width: $kui-icon-size-30;
-  }
 
   &:hover {
     background: $kui-color-background-neutral-weakest;
