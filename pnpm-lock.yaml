@@ -107,6 +107,9 @@ importers:
       semantic-release:
         specifier: ^25.0.5
         version: 25.0.5(typescript@5.9.3)
+      sketch-svg-match:
+        specifier: ^0.1.0
+        version: 0.1.0
       stylelint:
         specifier: ^17.12.0
         version: 17.12.0(typescript@5.9.3)
@@ -3889,6 +3892,9 @@ packages:
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
+
+  sketch-svg-match@0.1.0:
+    resolution: {integrity: sha512-nylDwDJECbCdcxm1QaoFooiaUkETQummaOs/v/+lug8cVEhPWau5bQGWdYI0f7fjrefIa3eyWKNwA09jv0+Q9A==}
 
   skin-tone@2.0.0:
     resolution: {integrity: sha512-kUMbT1oBJCpgrnKoSr0o6wPtvRWT9W9UKvGLwfJYO2WuahZRHOpEyL1ckyMGgMWh0UdpmaoFqKKD29WTomNEGA==}
@@ -8503,6 +8509,8 @@ snapshots:
       '@polka/url': 1.0.0-next.25
       mrmime: 2.0.0
       totalist: 3.0.1
+
+  sketch-svg-match@0.1.0: {}
 
   skin-tone@2.0.0:
     dependencies:
