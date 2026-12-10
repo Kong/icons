@@ -1,37 +1,36 @@
 <template>
+  <div class="drawing-header">
+    <div class="drawing-heading">
+      <EditIcon decorative />
+      <h2>Draw to search</h2>
+    </div>
+
+    <button
+      aria-label="Close drawing panel"
+      class="close-button"
+      type="button"
+      @click="emit('close')"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="m6 6 12 12M18 6 6 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-width="2"
+        />
+      </svg>
+    </button>
+  </div>
   <section
     aria-label="Draw to search icons"
     class="drawing-panel"
     tabindex="0"
     @keydown="handleKeydown"
   >
-    <header class="drawing-header">
-      <div class="drawing-heading">
-        <EditIcon decorative />
-        <h2>Draw to search</h2>
-      </div>
-
-      <button
-        aria-label="Close drawing panel"
-        class="close-button"
-        type="button"
-        @click="emit('close')"
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="m6 6 12 12M18 6 6 18"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-width="2"
-          />
-        </svg>
-      </button>
-    </header>
-
     <p class="drawing-description">
       Sketch an icon to find similar icons.
     </p>
@@ -922,6 +921,35 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+.drawing-header {
+  align-items: center;
+  display: flex;
+  gap: $kui-space-30;
+  justify-content: space-between;
+  margin-top: $kui-space-10;
+
+  .drawing-heading {
+    align-items: center;
+    color: $kui-color-text;
+    display: flex;
+    gap: $kui-space-30;
+
+    h2 {
+      font-size: $kui-font-size-50;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: $kui-space-0;
+    }
+
+    svg {
+      color: $kui-color-text-primary;
+      flex-shrink: 0;
+      height: 20px;
+      width: 20px;
+    }
+  }
+}
+
 .drawing-panel {
   --drawing-stroke-color: #{$kui-color-text-primary};
 
@@ -931,45 +959,13 @@ defineExpose({
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  margin-top: $kui-space-70;
   min-width: 0;
   padding: $kui-space-50;
   width: 100%;
 
   &:focus {
     outline: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $kui-color-text-primary;
-    outline-offset: 2px;
-  }
-}
-
-.drawing-header {
-  align-items: center;
-  display: flex;
-  gap: $kui-space-30;
-  justify-content: space-between;
-}
-
-.drawing-heading {
-  align-items: center;
-  color: $kui-color-text;
-  display: flex;
-  gap: $kui-space-30;
-
-  h2 {
-    font-size: $kui-font-size-50;
-    font-weight: 600;
-    line-height: 1.4;
-    margin: $kui-space-0;
-  }
-
-  svg {
-    color: $kui-color-text-primary;
-    flex-shrink: 0;
-    height: 20px;
-    width: 20px;
   }
 }
 
@@ -982,14 +978,12 @@ defineExpose({
   cursor: pointer;
   display: flex;
   flex-shrink: 0;
-  height: 28px;
   justify-content: center;
-  padding: $kui-space-0;
-  width: 28px;
+  padding: $kui-space-30;
 
   svg {
-    height: 16px;
-    width: 16px;
+    height: $kui-icon-size-30;
+    width: $kui-icon-size-30;
   }
 
   &:hover {
@@ -998,7 +992,7 @@ defineExpose({
   }
 
   &:focus-visible {
-    outline: 2px solid $kui-color-text-primary;
+    outline: $kui-border-width-20 solid $kui-color-text-primary;
   }
 }
 
@@ -1063,24 +1057,18 @@ defineExpose({
   align-items: center;
   background: $kui-color-background;
   border: $kui-border-width-10 solid $kui-color-border-neutral-weaker;
-  border-radius: 12px;
+  border-radius: $kui-border-radius-40;
   color: $kui-color-text-neutral-weak;
   display: flex;
-  height: 48px;
   justify-content: center;
   margin-bottom: $kui-space-20;
-  width: 48px;
-
-  svg {
-    height: 24px;
-    width: 24px;
-  }
+  padding: $kui-space-40;
 }
 
 .placeholder-title {
   color: $kui-color-text;
   font-size: $kui-font-size-30;
-  font-weight: 500;
+  font-weight: $kui-font-weight-medium;
 }
 
 .placeholder-description {
@@ -1127,19 +1115,16 @@ defineExpose({
   cursor: pointer;
   display: flex;
   flex-shrink: 0;
-  height: 32px;
   justify-content: center;
-  padding: $kui-space-0;
+  padding: $kui-space-10;
   transition:
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease;
-  width: 32px;
 
   svg {
-    flex-shrink: 0;
-    height: 18px;
-    width: 18px;
+    height: $kui-icon-size-40;
+    width: $kui-icon-size-40;
   }
 
   &:hover:not(:disabled) {
@@ -1148,7 +1133,7 @@ defineExpose({
   }
 
   &:focus-visible {
-    outline: 2px solid $kui-color-text-primary;
+    outline: $kui-border-width-20 solid $kui-color-text-primary;
     outline-offset: 1px;
   }
 
@@ -1167,8 +1152,8 @@ defineExpose({
 .clear-button {
   font-size: $kui-font-size-30;
   gap: $kui-space-20;
-  padding: $kui-space-0 $kui-space-20;
-  width: auto;
+  // padding: $kui-space-0 $kui-space-20;
+  // width: auto;
 
   svg {
     height: 16px;
