@@ -24,6 +24,17 @@
           <SearchIcon decorative />
         </template>
       </KInput>
+      <KButton
+        appearance="tertiary"
+        aria-label="Draw an icon to search"
+        size="small"
+        @click="$emit('toggle-draw')"
+      >
+        Draw to search
+        <template #icon>
+          <EditIcon decorative />
+        </template>
+      </KButton>
     </div>
   </div>
 </template>
@@ -31,7 +42,9 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
 import { useWindowScroll, watchDebounced } from '@vueuse/core'
-import { KongIcon, SearchIcon } from '../../src/components/solid'
+import { KongIcon, SearchIcon, EditIcon } from '../../src/components/solid'
+
+defineEmits<{ 'toggle-draw': [] }>()
 
 const query = defineModel('search', {
   type: String,
@@ -44,7 +57,7 @@ const { y: scrollY } = useWindowScroll()
 
 watchDebounced(query, (searchQuery) => {
   if (route.query?.q !== query.value) {
-    router.replace({ name: 'home', query: { q: searchQuery || undefined } })
+    router.replace({ name: 'home', query: { q: String(searchQuery) || undefined } })
   }
 }, {
   debounce: 200,
@@ -66,7 +79,7 @@ $header-height: 80px;
   height: $header-height;
   justify-content: space-between;
   left: 0;
-  padding: $kui-space-70;
+  padding: $kui-space-70 $kui-space-100;
   position: fixed;
   right: 0;
   top: 0;
@@ -109,7 +122,10 @@ $header-height: 80px;
 }
 
 .search {
-  max-width: 300px;
+  align-items: center;
+  display: flex;
+  gap: $kui-space-30;
+  max-width: 380px;
   width: 100%;
 }
 </style>
